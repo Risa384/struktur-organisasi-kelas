@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Struktur Organisasi Kelas TI-3A</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600;700&display=swap');
+:root{--navy:#16213E;--navy-light:#223159;--gold:#C9A227;--cream:#F7F5F0;--slate:#3E4756;--line:#E4E0D6;}
+body{background:var(--cream);font-family:'Inter',sans-serif;color:var(--slate);}
+h1,h2,h3,h4,.brand-font{font-family:'Fraunces',serif;color:var(--navy);}
+.app-navbar{background:var(--navy);border-bottom:3px solid var(--gold);}
+.app-navbar .navbar-brand{font-family:'Fraunces',serif;letter-spacing:.3px;}
+.app-navbar .nav-link{color:#D8DCE8;font-weight:500;cursor:pointer;}
+.app-navbar .nav-link:hover,.app-navbar .nav-link.active{color:var(--gold);}
+.stat-card{background:#fff;border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:6px;padding:1.25rem 1.5rem;height:100%;}
+.stat-card .stat-number{font-family:'Fraunces',serif;font-size:2.25rem;font-weight:700;color:var(--navy);line-height:1;}
+.stat-card .stat-label{font-size:.8rem;text-transform:uppercase;letter-spacing:.06em;color:var(--slate);opacity:.75;}
+.page-title{border-bottom:2px solid var(--line);padding-bottom:.75rem;margin-bottom:1.5rem;display:flex;align-items:center;justify-content:space-between;}
+.table-card{background:#fff;border:1px solid var(--line);border-radius:6px;overflow:hidden;}
+table thead{background:var(--navy);color:#fff;}
+table thead th{font-weight:600;font-size:.85rem;text-transform:uppercase;letter-spacing:.04em;border:none;}
+.btn-navy{background:var(--navy);border-color:var(--navy);color:#fff;}
+.btn-navy:hover{background:var(--navy-light);border-color:var(--navy-light);color:var(--gold);}
+.btn-gold{background:var(--gold);border-color:var(--gold);color:var(--navy);font-weight:600;}
+.btn-gold:hover{background:#b5911f;border-color:#b5911f;color:#fff;}
+.org-chart{padding:2rem .5rem;overflow-x:auto;}
+.org-tier{display:flex;justify-content:center;gap:1.25rem;margin-bottom:2.25rem;flex-wrap:wrap;position:relative;}
+.org-tier::before{content:"";position:absolute;top:-1.1rem;left:50%;width:2px;height:1.1rem;background:var(--gold);}
+.org-tier:first-child::before{display:none;}
+.org-node{background:#fff;border:2px solid var(--navy);border-radius:8px;padding:.85rem 1.1rem;min-width:150px;text-align:center;box-shadow:0 2px 0 var(--gold);}
+.org-node.top{border-color:var(--gold);background:var(--navy);color:#fff;}
+.org-node .role{font-family:'Fraunces',serif;font-weight:700;font-size:.95rem;display:block;}
+.org-node .name{font-size:.8rem;opacity:.85;}
+.divider-eyebrow{text-transform:uppercase;letter-spacing:.12em;font-size:.75rem;color:var(--gold);font-weight:700;}
+.page-section{display:none;}
+.page-section.active{display:block;}
+</style>
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-dark app-navbar">
+  <div class="container-fluid">
+    <a class="navbar-brand fw-bold" href="#" onclick="goTo('dashboard');return false;"><i class="fa-solid fa-sitemap me-2"></i>Struktur Organisasi Kelas</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu"><span class="navbar-toggler-icon"></span></button>
+    <div class="collapse navbar-collapse" id="navMenu">
+      <ul class="navbar-nav ms-auto" id="navLinks">
+        <li class="nav-item"><a class="nav-link" data-page="dashboard" href="#" onclick="goTo('dashboard');return false;"><i class="fa-solid fa-house me-1"></i>Dashboard</a></li>
+        <li class="nav-item"><a class="nav-link" data-page="kelas" href="#" onclick="goTo('kelas');return false;"><i class="fa-solid fa-school me-1"></i>Kelas</a></li>
+        <li class="nav-item"><a class="nav-link" data-page="dosen" href="#" onclick="goTo('dosen');return false;"><i class="fa-solid fa-chalkboard-user me-1"></i>Dosen Wali</a></li>
+        <li class="nav-item"><a class="nav-link" data-page="jabatan" href="#" onclick="goTo('jabatan');return false;"><i class="fa-solid fa-ranking-star me-1"></i>Jabatan</a></li>
+        <li class="nav-item"><a class="nav-link" data-page="mahasiswa" href="#" onclick="goTo('mahasiswa');return false;"><i class="fa-solid fa-users me-1"></i>Mahasiswa</a></li>
+        <li class="nav-item"><a class="nav-link" data-page="kegiatan" href="#" onclick="goTo('kegiatan');return false;"><i class="fa-solid fa-calendar-days me-1"></i>Kegiatan</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<div class="container-fluid py-4 px-md-5">
+
+  <!-- DASHBOARD -->
+  <section id="page-dashboard" class="page-section active">
+    <div class="page-title"><h2><i class="fa-solid fa-house me-2"></i>Dashboard</h2></div>
+    <div class="row g-3 mb-4">
+      <div class="col-6 col-md-3"><div class="stat-card"><span class="stat-number" id="statKelas">0</span><div class="stat-label">Kelas</div></div></div>
+      <div class="col-6 col-md-3"><div class="stat-card"><span class="stat-number" id="statDosen">0</span><div class="stat-label">Dosen Wali</div></div></div>
+      <div class="col-6 col-md-3"><div class="stat-card"><span class="stat-number" id="statMhs">0</span><div class="stat-label">Mahasiswa</div></div></div>
+      <div class="col-6 col-md-3"><div class="stat-card"><span class="stat-number" id="statKegiatan">0</span><div class="stat-label">Kegiatan</div></div></div>
+    </div>
+    <div class="table-card p-4">
+      <span class="divider-eyebrow">Bagan Organisasi</span>
+      <h3 class="mb-1">Struktur Organisasi Kelas TI-3A</h3>
+      <p class="text-muted mb-0" id="dosenWaliLabel">Dosen Wali: -</p>
+      <div class="org-chart" id="orgChart"></div>
+    </div>
+  </section>
+
+  <!-- KELAS -->
+  <section id="page-kelas" class="page-section">
+    <div class="page-title"><h2><i class="fa-solid fa-school me-2"></i>Data Kelas</h2></div>
+    <div class="row g-4">
+      <div class="col-md-4">
+        <div class="table-card p-4">
+          <h5 class="mb-3" id="kelasFormTitle">Tambah Kelas</h5>
+          <form id="formKelas" onsubmit="return saveKelas(event)">
+            <input type="hidden" id="kelasId">
+            <div class="mb-3"><label class="form-label">Nama Kelas</label><input type="text" id="kelasNama" class="form-control" required></div>
+            <div class="mb-3"><label class="form-label">Program Studi</label><input type="text" id="kelasProdi" class="form-control" required></div>
+            <div class="mb-3"><label class="form-label">Tahun Ajaran</label><input type="text" id="kelasTahun" class="form-control" placeholder="2025/2026" required></div>
+            <button type="submit" class="btn btn-navy w-100" id="kelasSubmitBtn">Tambah Kelas</button>
+            <button type="button" class="btn btn-outline-secondary w-100 mt-2 d-none" id="kelasCancelBtn" onclick="resetKelasForm()">Batal</button>
+          </form>
+        </div>
+      </div>
+      <div class="col-md-8"><div class="table-card p-3"><table class="table table-hover align-middle mb-0">
+        <thead><tr><th>#</th><th>Nama Kelas</th><th>Program Studi</th><th>Tahun Ajaran</th><th class="text-end">Aksi</th></tr></thead>
+        <tbody id="kelasTableBody"></tbody>
+      </table></div></div>
+    </div>
+  </section>
+
+  <!-- DOSEN WALI -->
+  <section id="page-dosen" class="page-section">
+    <div class="page-title"><h2><i class="fa-solid fa-chalkboard-user me-2"></i>Data Dosen Wali</h2></div>
+    <div class="row g-4">
+      <div class="col-md-4">
+        <div class="table-card p-4">
+          <h5 class="mb-3" id="dosenFormTitle">Tambah Dosen Wali</h5>
+          <form id="formDosen" onsubmit="return saveDosen(event)">
+            <input type="hidden" id="dosenId">
+            <div class="mb-3"><label class="form-label">NIP</label><input type="text" id="dosenNip" class="form-control" required></div>
+            <div class="mb-3"><label class="form-label">Nama Dosen</label><input type="text" id="dosenNama" class="form-control" required></div>
+            <div class="mb-3"><label class="form-label">Email</label><input type="email" id="dosenEmail" class="form-control"></div>
+            <div class="mb-3"><label class="form-label">No. HP</label><input type="text" id="dosenHp" class="form-control"></div>
+            <div class="mb-3"><label class="form-label">Kelas Perwalian</label><select id="dosenKelas" class="form-select" required></select></div>
+            <button type="submit" class="btn btn-navy w-100" id="dosenSubmitBtn">Tambah Dosen</button>
+            <button type="button" class="btn btn-outline-secondary w-100 mt-2 d-none" id="dosenCancelBtn" onclick="resetDosenForm()">Batal</button>
+          </form>
+        </div>
+      </div>
+      <div class="col-md-8"><div class="table-card p-3"><table class="table table-hover align-middle mb-0">
+        <thead><tr><th>#</th><th>NIP</th><th>Nama Dosen</th><th>Kelas</th><th>Kontak</th><th class="text-end">Aksi</th></tr></thead>
+        <tbody id="dosenTableBody"></tbody>
+      </table></div></div>
+    </div>
+  </section>
+
+  <!-- JABATAN -->
+  <section id="page-jabatan" class="page-section">
+    <div class="page-title"><h2><i class="fa-solid fa-ranking-star me-2"></i>Data Jabatan</h2></div>
+    <div class="row g-4">
+      <div class="col-md-4">
+        <div class="table-card p-4">
+          <h5 class="mb-3" id="jabatanFormTitle">Tambah Jabatan</h5>
+          <form id="formJabatan" onsubmit="return saveJabatan(event)">
+            <input type="hidden" id="jabatanId">
+            <div class="mb-3"><label class="form-label">Nama Jabatan</label><input type="text" id="jabatanNama" class="form-control" required></div>
+            <div class="mb-3"><label class="form-label">Tingkat Hierarki</label><input type="number" id="jabatanTingkat" class="form-control" min="1" required>
+              <div class="form-text">1 = tertinggi (Ketua Kelas), semakin besar semakin rendah.</div></div>
+            <button type="submit" class="btn btn-navy w-100" id="jabatanSubmitBtn">Tambah Jabatan</button>
+            <button type="button" class="btn btn-outline-secondary w-100 mt-2 d-none" id="jabatanCancelBtn" onclick="resetJabatanForm()">Batal</button>
+          </form>
+        </div>
+      </div>
+      <div class="col-md-8"><div class="table-card p-3"><table class="table table-hover align-middle mb-0">
+        <thead><tr><th>#</th><th>Nama Jabatan</th><th>Tingkat</th><th class="text-end">Aksi</th></tr></thead>
+        <tbody id="jabatanTableBody"></tbody>
+      </table></div></div>
+    </div>
+  </section>
+
+  <!-- MAHASISWA -->
+  <section id="page-mahasiswa" class="page-section">
+    <div class="page-title"><h2><i class="fa-solid fa-users me-2"></i>Data Mahasiswa</h2></div>
+    <div class="row g-4">
+      <div class="col-md-4">
+        <div class="table-card p-4">
+          <h5 class="mb-3" id="mhsFormTitle">Tambah Mahasiswa</h5>
+          <form id="formMhs" onsubmit="return saveMhs(event)">
+            <input type="hidden" id="mhsId">
+            <div class="mb-3"><label class="form-label">NIM</label><input type="text" id="mhsNim" class="form-control" required></div>
+            <div class="mb-3"><label class="form-label">Nama Mahasiswa</label><input type="text" id="mhsNama" class="form-control" required></div>
+            <div class="mb-3"><label class="form-label">Jenis Kelamin</label>
+              <select id="mhsJk" class="form-select" required><option value="L">Laki-laki</option><option value="P">Perempuan</option></select></div>
+            <div class="mb-3"><label class="form-label">No. HP</label><input type="text" id="mhsHp" class="form-control"></div>
+            <div class="mb-3"><label class="form-label">Kelas</label><select id="mhsKelas" class="form-select" required></select></div>
+            <div class="mb-3"><label class="form-label">Jabatan</label><select id="mhsJabatan" class="form-select" required></select></div>
+            <button type="submit" class="btn btn-navy w-100" id="mhsSubmitBtn">Tambah Mahasiswa</button>
+            <button type="button" class="btn btn-outline-secondary w-100 mt-2 d-none" id="mhsCancelBtn" onclick="resetMhsForm()">Batal</button>
+          </form>
+        </div>
+      </div>
+      <div class="col-md-8"><div class="table-card p-3"><div class="table-responsive"><table class="table table-hover align-middle mb-0">
+        <thead><tr><th>#</th><th>NIM</th><th>Nama</th><th>L/P</th><th>Kelas</th><th>Jabatan</th><th class="text-end">Aksi</th></tr></thead>
+        <tbody id="mhsTableBody"></tbody>
+      </table></div></div></div>
+    </div>
+  </section>
+
+  <!-- KEGIATAN -->
+  <section id="page-kegiatan" class="page-section">
+    <div class="page-title"><h2><i class="fa-solid fa-calendar-days me-2"></i>Data Kegiatan</h2></div>
+    <div class="row g-4">
+      <div class="col-md-4">
+        <div class="table-card p-4">
+          <h5 class="mb-3" id="kegiatanFormTitle">Tambah Kegiatan</h5>
+          <form id="formKegiatan" onsubmit="return saveKegiatan(event)">
+            <input type="hidden" id="kegiatanId">
+            <div class="mb-3"><label class="form-label">Nama Kegiatan</label><input type="text" id="kegiatanNama" class="form-control" required></div>
+            <div class="mb-3"><label class="form-label">Tanggal</label><input type="date" id="kegiatanTanggal" class="form-control" required></div>
+            <div class="mb-3"><label class="form-label">Deskripsi</label><textarea id="kegiatanDeskripsi" class="form-control" rows="3"></textarea></div>
+            <div class="mb-3"><label class="form-label">Kelas</label><select id="kegiatanKelas" class="form-select" required></select></div>
+            <div class="mb-3"><label class="form-label">Penanggung Jawab</label><select id="kegiatanPJ" class="form-select" required></select></div>
+            <button type="submit" class="btn btn-navy w-100" id="kegiatanSubmitBtn">Tambah Kegiatan</button>
+            <button type="button" class="btn btn-outline-secondary w-100 mt-2 d-none" id="kegiatanCancelBtn" onclick="resetKegiatanForm()">Batal</button>
+          </form>
+        </div>
+      </div>
+      <div class="col-md-8"><div class="table-card p-3"><div class="table-responsive"><table class="table table-hover align-middle mb-0">
+        <thead><tr><th>#</th><th>Kegiatan</th><th>Tanggal</th><th>Kelas</th><th>Penanggung Jawab</th><th class="text-end">Aksi</th></tr></thead>
+        <tbody id="kegiatanTableBody"></tbody>
+      </table></div></div></div>
+    </div>
+  </section>
+
+</div>
+
+<footer class="text-center text-muted py-4 small">&copy; 2026 Struktur Organisasi Kelas TI-3A &mdash; Universitas Malikussaleh</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+/* ================= DATA (in-memory, sesuai skema 5 tabel berelasi) ================= */
+let kelas = [
+  {id:1, nama:'TI-3A', prodi:'Teknik Informatika', tahun:'2025/2026'}
+];
+let dosenWali = [
+  {id:1, nip:'198501012010121001', nama:'Dr. Ahmad Fauzi, M.Kom', email:'ahmad.fauzi@unimal.ac.id', hp:'081234567890', kelasId:1}
+];
+let jabatan = [
+  {id:1, nama:'Ketua Kelas', tingkat:1},
+  {id:2, nama:'Wakil Ketua Kelas', tingkat:2},
+  {id:3, nama:'Sekretaris', tingkat:3},
+  {id:4, nama:'Bendahara', tingkat:3},
+  {id:5, nama:'Koordinator Divisi', tingkat:4},
+  {id:6, nama:'Anggota', tingkat:5}
+];
+let mahasiswa = [
+  {id:1, nim:'210170001', nama:'Muhammad Rizki', jk:'L', hp:'081200000001', kelasId:1, jabatanId:1},
+  {id:2, nim:'210170002', nama:'Siti Nurhaliza', jk:'P', hp:'081200000002', kelasId:1, jabatanId:2},
+  {id:3, nim:'210170003', nama:'Fadhil Ramadhan', jk:'L', hp:'081200000003', kelasId:1, jabatanId:3},
+  {id:4, nim:'210170004', nama:'Putri Ayu Lestari', jk:'P', hp:'081200000004', kelasId:1, jabatanId:4},
+  {id:5, nim:'210170005', nama:'Rian Hidayat', jk:'L', hp:'081200000005', kelasId:1, jabatanId:5},
+  {id:6, nim:'210170006', nama:'Nabila Zahra', jk:'P', hp:'081200000006', kelasId:1, jabatanId:6},
+  {id:7, nim:'210170007', nama:'Dedi Kurniawan', jk:'L', hp:'081200000007', kelasId:1, jabatanId:6}
+];
+let kegiatan = [
+  {id:1, nama:'Rapat Pembentukan Struktur Organisasi Kelas', tanggal:'2026-02-10', deskripsi:'Rapat awal semester untuk membentuk pengurus kelas.', kelasId:1, pjId:1},
+  {id:2, nama:'Studi Banding ke Kampus Lain', tanggal:'2026-04-15', deskripsi:'Kunjungan akademik untuk pertukaran pengalaman organisasi.', kelasId:1, pjId:2},
+  {id:3, nama:'Malam Keakraban Kelas', tanggal:'2026-05-20', deskripsi:'Acara kebersamaan seluruh anggota kelas.', kelasId:1, pjId:4}
+];
+let nextId = {kelas:2, dosen:2, jabatan:7, mhs:8, kegiatan:4};
+
+/* ================= NAVIGATION ================= */
+function goTo(page){
+  document.querySelectorAll('.page-section').forEach(s=>s.classList.remove('active'));
+  document.getElementById('page-'+page).classList.add('active');
+  document.querySelectorAll('#navLinks .nav-link').forEach(l=>l.classList.remove('active'));
+  document.querySelector('#navLinks .nav-link[data-page="'+page+'"]').classList.add('active');
+  renderAll();
+}
+
+/* ================= HELPERS ================= */
+function kelasNamaById(id){ const k = kelas.find(x=>x.id==id); return k ? k.nama : '-'; }
+function jabatanNamaById(id){ const j = jabatan.find(x=>x.id==id); return j ? j.nama : '-'; }
+function mhsNamaById(id){ const m = mahasiswa.find(x=>x.id==id); return m ? m.nama : '-'; }
+function fillSelect(sel, list, valueKey, textKey, selected){
+  sel.innerHTML = '<option value="">-- Pilih --</option>' + list.map(o=>
+    `<option value="${o[valueKey]}" ${selected==o[valueKey]?'selected':''}>${o[textKey]}</option>`).join('');
+}
+function fmtDate(d){
+  const dt = new Date(d+'T00:00:00');
+  return dt.toLocaleDateString('id-ID', {day:'2-digit', month:'short', year:'numeric'});
+}
+
+/* ================= RENDER: DASHBOARD ================= */
+function renderDashboard(){
+  document.getElementById('statKelas').textContent = kelas.length;
+  document.getElementById('statDosen').textContent = dosenWali.length;
+  document.getElementById('statMhs').textContent = mahasiswa.length;
+  document.getElementById('statKegiatan').textContent = kegiatan.length;
+  document.getElementById('dosenWaliLabel').textContent = 'Dosen Wali: ' + (dosenWali[0] ? dosenWali[0].nama : '-');
+
+  const tiers = {};
+  mahasiswa.forEach(m=>{
+    const j = jabatan.find(x=>x.id==m.jabatanId);
+    if(!j) return;
+    if(!tiers[j.tingkat]) tiers[j.tingkat] = {jabatan:j.nama, anggota:[]};
+    tiers[j.tingkat].anggota.push(m.nama);
+  });
+  const sortedTiers = Object.keys(tiers).sort((a,b)=>a-b);
+  let html = '';
+  sortedTiers.forEach(t=>{
+    const data = tiers[t];
+    html += '<div class="org-tier">';
+    if(data.anggota.length > 3){
+      html += `<div class="org-node ${t=='1'?'top':''}"><span class="role">${data.jabatan}</span><span class="name">${data.anggota.length} mahasiswa</span></div>`;
+    } else {
+      data.anggota.forEach(nama=>{
+        html += `<div class="org-node ${t=='1'?'top':''}"><span class="role">${data.jabatan}</span><span class="name">${nama}</span></div>`;
+      });
+    }
+    html += '</div>';
+  });
+  document.getElementById('orgChart').innerHTML = html;
+}
+
+/* ================= KELAS CRUD ================= */
+function renderKelas(){
+  document.getElementById('kelasTableBody').innerHTML = kelas.map((k,i)=>`
+    <tr><td>${i+1}</td><td>${k.nama}</td><td>${k.prodi}</td><td>${k.tahun}</td>
+    <td class="text-end">
+      <button class="btn btn-sm btn-gold" onclick="editKelas(${k.id})"><i class="fa-solid fa-pen"></i></button>
+      <button class="btn btn-sm btn-outline-danger" onclick="deleteKelas(${k.id})"><i class="fa-solid fa-trash"></i></button>
+    </td></tr>`).join('');
+  fillSelect(document.getElementById('dosenKelas'), kelas, 'id', 'nama');
+  fillSelect(document.getElementById('mhsKelas'), kelas, 'id', 'nama');
+  fillSelect(document.getElementById('kegiatanKelas'), kelas, 'id', 'nama');
+}
+function saveKelas(e){
+  e.preventDefault();
+  const id = document.getElementById('kelasId').value;
+  const obj = {nama:document.getElementById('kelasNama').value, prodi:document.getElementById('kelasProdi').value, tahun:document.getElementById('kelasTahun').value};
+  if(id){ Object.assign(kelas.find(k=>k.id==id), obj); } else { obj.id = nextId.kelas++; kelas.push(obj); }
+  resetKelasForm(); renderAll();
+  return false;
+}
+function editKelas(id){
+  const k = kelas.find(x=>x.id==id);
+  document.getElementById('kelasId').value = k.id;
+  document.getElementById('kelasNama').value = k.nama;
+  document.getElementById('kelasProdi').value = k.prodi;
+  document.getElementById('kelasTahun').value = k.tahun;
+  document.getElementById('kelasFormTitle').textContent = 'Edit Kelas';
+  document.getElementById('kelasSubmitBtn').textContent = 'Simpan Perubahan';
+  document.getElementById('kelasCancelBtn').classList.remove('d-none');
+}
+function resetKelasForm(){
+  document.getElementById('formKelas').reset();
+  document.getElementById('kelasId').value = '';
+  document.getElementById('kelasFormTitle').textContent = 'Tambah Kelas';
+  document.getElementById('kelasSubmitBtn').textContent = 'Tambah Kelas';
+  document.getElementById('kelasCancelBtn').classList.add('d-none');
+}
+function deleteKelas(id){
+  if(!confirm('Yakin ingin menghapus data ini?')) return;
+  kelas = kelas.filter(k=>k.id!=id); renderAll();
+}
+
+/* ================= DOSEN WALI CRUD ================= */
+function renderDosen(){
+  document.getElementById('dosenTableBody').innerHTML = dosenWali.map((d,i)=>`
+    <tr><td>${i+1}</td><td>${d.nip}</td><td>${d.nama}</td><td>${kelasNamaById(d.kelasId)}</td><td>${d.hp||'-'}</td>
+    <td class="text-end">
+      <button class="btn btn-sm btn-gold" onclick="editDosen(${d.id})"><i class="fa-solid fa-pen"></i></button>
+      <button class="btn btn-sm btn-outline-danger" onclick="deleteDosen(${d.id})"><i class="fa-solid fa-trash"></i></button>
+    </td></tr>`).join('');
+}
+function saveDosen(e){
+  e.preventDefault();
+  const id = document.getElementById('dosenId').value;
+  const obj = {nip:document.getElementById('dosenNip').value, nama:document.getElementById('dosenNama').value,
+    email:document.getElementById('dosenEmail').value, hp:document.getElementById('dosenHp').value,
+    kelasId:parseInt(document.getElementById('dosenKelas').value)};
+  if(id){ Object.assign(dosenWali.find(d=>d.id==id), obj); } else { obj.id = nextId.dosen++; dosenWali.push(obj); }
+  resetDosenForm(); renderAll();
+  return false;
+}
+function editDosen(id){
+  const d = dosenWali.find(x=>x.id==id);
+  document.getElementById('dosenId').value = d.id;
+  document.getElementById('dosenNip').value = d.nip;
+  document.getElementById('dosenNama').value = d.nama;
+  document.getElementById('dosenEmail').value = d.email||'';
+  document.getElementById('dosenHp').value = d.hp||'';
+  fillSelect(document.getElementById('dosenKelas'), kelas, 'id', 'nama', d.kelasId);
+  document.getElementById('dosenFormTitle').textContent = 'Edit Dosen Wali';
+  document.getElementById('dosenSubmitBtn').textContent = 'Simpan Perubahan';
+  document.getElementById('dosenCancelBtn').classList.remove('d-none');
+}
+function resetDosenForm(){
+  document.getElementById('formDosen').reset();
+  document.getElementById('dosenId').value = '';
+  fillSelect(document.getElementById('dosenKelas'), kelas, 'id', 'nama');
+  document.getElementById('dosenFormTitle').textContent = 'Tambah Dosen Wali';
+  document.getElementById('dosenSubmitBtn').textContent = 'Tambah Dosen';
+  document.getElementById('dosenCancelBtn').classList.add('d-none');
+}
+function deleteDosen(id){
+  if(!confirm('Yakin ingin menghapus data ini?')) return;
+  dosenWali = dosenWali.filter(d=>d.id!=id); renderAll();
+}
+
+/* ================= JABATAN CRUD ================= */
+function renderJabatan(){
+  const sorted = [...jabatan].sort((a,b)=>a.tingkat-b.tingkat);
+  document.getElementById('jabatanTableBody').innerHTML = sorted.map((j,i)=>`
+    <tr><td>${i+1}</td><td>${j.nama}</td><td>${j.tingkat}</td>
+    <td class="text-end">
+      <button class="btn btn-sm btn-gold" onclick="editJabatan(${j.id})"><i class="fa-solid fa-pen"></i></button>
+      <button class="btn btn-sm btn-outline-danger" onclick="deleteJabatan(${j.id})"><i class="fa-solid fa-trash"></i></button>
+    </td></tr>`).join('');
+  fillSelect(document.getElementById('mhsJabatan'), sorted, 'id', 'nama');
+}
+function saveJabatan(e){
+  e.preventDefault();
+  const id = document.getElementById('jabatanId').value;
+  const obj = {nama:document.getElementById('jabatanNama').value, tingkat:parseInt(document.getElementById('jabatanTingkat').value)};
+  if(id){ Object.assign(jabatan.find(j=>j.id==id), obj); } else { obj.id = nextId.jabatan++; jabatan.push(obj); }
+  resetJabatanForm(); renderAll();
+  return false;
+}
+function editJabatan(id){
+  const j = jabatan.find(x=>x.id==id);
+  document.getElementById('jabatanId').value = j.id;
+  document.getElementById('jabatanNama').value = j.nama;
+  document.getElementById('jabatanTingkat').value = j.tingkat;
+  document.getElementById('jabatanFormTitle').textContent = 'Edit Jabatan';
+  document.getElementById('jabatanSubmitBtn').textContent = 'Simpan Perubahan';
+  document.getElementById('jabatanCancelBtn').classList.remove('d-none');
+}
+function resetJabatanForm(){
+  document.getElementById('formJabatan').reset();
+  document.getElementById('jabatanId').value = '';
+  document.getElementById('jabatanFormTitle').textContent = 'Tambah Jabatan';
+  document.getElementById('jabatanSubmitBtn').textContent = 'Tambah Jabatan';
+  document.getElementById('jabatanCancelBtn').classList.add('d-none');
+}
+function deleteJabatan(id){
+  if(!confirm('Yakin ingin menghapus data ini?')) return;
+  jabatan = jabatan.filter(j=>j.id!=id); renderAll();
+}
+
+/* ================= MAHASISWA CRUD ================= */
+function renderMhs(){
+  const sortedJabatan = [...jabatan].sort((a,b)=>a.tingkat-b.tingkat);
+  const sorted = [...mahasiswa].sort((a,b)=>{
+    const ja = jabatan.find(x=>x.id==a.jabatanId), jb = jabatan.find(x=>x.id==b.jabatanId);
+    return (ja?ja.tingkat:99) - (jb?jb.tingkat:99) || a.nama.localeCompare(b.nama);
+  });
+  document.getElementById('mhsTableBody').innerHTML = sorted.map((m,i)=>`
+    <tr><td>${i+1}</td><td>${m.nim}</td><td>${m.nama}</td><td>${m.jk}</td><td>${kelasNamaById(m.kelasId)}</td>
+    <td><span class="badge bg-secondary">${jabatanNamaById(m.jabatanId)}</span></td>
+    <td class="text-end">
+      <button class="btn btn-sm btn-gold" onclick="editMhs(${m.id})"><i class="fa-solid fa-pen"></i></button>
+      <button class="btn btn-sm btn-outline-danger" onclick="deleteMhs(${m.id})"><i class="fa-solid fa-trash"></i></button>
+    </td></tr>`).join('');
+  fillSelect(document.getElementById('mhsJabatan'), sortedJabatan, 'id', 'nama');
+  fillSelect(document.getElementById('kegiatanPJ'), mahasiswa, 'id', 'nama');
+}
+function saveMhs(e){
+  e.preventDefault();
+  const id = document.getElementById('mhsId').value;
+  const obj = {nim:document.getElementById('mhsNim').value, nama:document.getElementById('mhsNama').value,
+    jk:document.getElementById('mhsJk').value, hp:document.getElementById('mhsHp').value,
+    kelasId:parseInt(document.getElementById('mhsKelas').value), jabatanId:parseInt(document.getElementById('mhsJabatan').value)};
+  if(id){ Object.assign(mahasiswa.find(m=>m.id==id), obj); } else { obj.id = nextId.mhs++; mahasiswa.push(obj); }
+  resetMhsForm(); renderAll();
+  return false;
+}
+function editMhs(id){
+  const m = mahasiswa.find(x=>x.id==id);
+  document.getElementById('mhsId').value = m.id;
+  document.getElementById('mhsNim').value = m.nim;
+  document.getElementById('mhsNama').value = m.nama;
+  document.getElementById('mhsJk').value = m.jk;
+  document.getElementById('mhsHp').value = m.hp||'';
+  fillSelect(document.getElementById('mhsKelas'), kelas, 'id', 'nama', m.kelasId);
+  fillSelect(document.getElementById('mhsJabatan'), [...jabatan].sort((a,b)=>a.tingkat-b.tingkat), 'id', 'nama', m.jabatanId);
+  document.getElementById('mhsFormTitle').textContent = 'Edit Mahasiswa';
+  document.getElementById('mhsSubmitBtn').textContent = 'Simpan Perubahan';
+  document.getElementById('mhsCancelBtn').classList.remove('d-none');
+}
+function resetMhsForm(){
+  document.getElementById('formMhs').reset();
+  document.getElementById('mhsId').value = '';
+  fillSelect(document.getElementById('mhsKelas'), kelas, 'id', 'nama');
+  fillSelect(document.getElementById('mhsJabatan'), [...jabatan].sort((a,b)=>a.tingkat-b.tingkat), 'id', 'nama');
+  document.getElementById('mhsFormTitle').textContent = 'Tambah Mahasiswa';
+  document.getElementById('mhsSubmitBtn').textContent = 'Tambah Mahasiswa';
+  document.getElementById('mhsCancelBtn').classList.add('d-none');
+}
+function deleteMhs(id){
+  if(!confirm('Yakin ingin menghapus data ini?')) return;
+  mahasiswa = mahasiswa.filter(m=>m.id!=id); renderAll();
+}
+
+/* ================= KEGIATAN CRUD ================= */
+function renderKegiatan(){
+  const sorted = [...kegiatan].sort((a,b)=> new Date(b.tanggal) - new Date(a.tanggal));
+  document.getElementById('kegiatanTableBody').innerHTML = sorted.map((k,i)=>`
+    <tr><td>${i+1}</td><td>${k.nama}${k.deskripsi?`<div class="small text-muted">${k.deskripsi}</div>`:''}</td>
+    <td>${fmtDate(k.tanggal)}</td><td>${kelasNamaById(k.kelasId)}</td><td>${mhsNamaById(k.pjId)}</td>
+    <td class="text-end">
+      <button class="btn btn-sm btn-gold" onclick="editKegiatan(${k.id})"><i class="fa-solid fa-pen"></i></button>
+      <button class="btn btn-sm btn-outline-danger" onclick="deleteKegiatan(${k.id})"><i class="fa-solid fa-trash"></i></button>
+    </td></tr>`).join('');
+}
+function saveKegiatan(e){
+  e.preventDefault();
+  const id = document.getElementById('kegiatanId').value;
+  const obj = {nama:document.getElementById('kegiatanNama').value, tanggal:document.getElementById('kegiatanTanggal').value,
+    deskripsi:document.getElementById('kegiatanDeskripsi').value, kelasId:parseInt(document.getElementById('kegiatanKelas').value),
+    pjId:parseInt(document.getElementById('kegiatanPJ').value)};
+  if(id){ Object.assign(kegiatan.find(k=>k.id==id), obj); } else { obj.id = nextId.kegiatan++; kegiatan.push(obj); }
+  resetKegiatanForm(); renderAll();
+  return false;
+}
+function editKegiatan(id){
+  const k = kegiatan.find(x=>x.id==id);
+  document.getElementById('kegiatanId').value = k.id;
+  document.getElementById('kegiatanNama').value = k.nama;
+  document.getElementById('kegiatanTanggal').value = k.tanggal;
+  document.getElementById('kegiatanDeskripsi').value = k.deskripsi||'';
+  fillSelect(document.getElementById('kegiatanKelas'), kelas, 'id', 'nama', k.kelasId);
+  fillSelect(document.getElementById('kegiatanPJ'), mahasiswa, 'id', 'nama', k.pjId);
+  document.getElementById('kegiatanFormTitle').textContent = 'Edit Kegiatan';
+  document.getElementById('kegiatanSubmitBtn').textContent = 'Simpan Perubahan';
+  document.getElementById('kegiatanCancelBtn').classList.remove('d-none');
+}
+function resetKegiatanForm(){
+  document.getElementById('formKegiatan').reset();
+  document.getElementById('kegiatanId').value = '';
+  fillSelect(document.getElementById('kegiatanKelas'), kelas, 'id', 'nama');
+  fillSelect(document.getElementById('kegiatanPJ'), mahasiswa, 'id', 'nama');
+  document.getElementById('kegiatanFormTitle').textContent = 'Tambah Kegiatan';
+  document.getElementById('kegiatanSubmitBtn').textContent = 'Tambah Kegiatan';
+  document.getElementById('kegiatanCancelBtn').classList.add('d-none');
+}
+function deleteKegiatan(id){
+  if(!confirm('Yakin ingin menghapus data ini?')) return;
+  kegiatan = kegiatan.filter(k=>k.id!=id); renderAll();
+}
+
+/* ================= RENDER ALL ================= */
+function renderAll(){
+  renderDashboard(); renderKelas(); renderDosen(); renderJabatan(); renderMhs(); renderKegiatan();
+}
+renderAll();
+</script>
+</body>
+</html>
